@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yapay zeka araçları için kapsamlı prompt yazma rehberi. ChatGPT, Claude, Gemini, Perplexity ve NotebookLM için etkili prompt teknikleri.">
+    <title>Prompt Rehberi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Prompt Rehberi</h1>
+            <p class="subtitle">Yapay Zeka Araçları İçin Etkili Prompt Yazma Kılavuzu</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#prompt-nedir">Prompt Nedir?</a></li>
+                <li><a href="#temel-ilkeler">Temel İlkeler</a></li>
+                <li><a href="#araclar">Araçlar</a></li>
+                <li><a href="#karsilastirma">Karşılaştırma</a></li>
+                <li><a href="#hatalar">Yaygın Hatalar</a></li>
+                <li><a href="#notebook">Prompt Notebook</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            
+            <!-- BÖLÜM 1: PROMPT NEDİR? -->
+            <section id="prompt-nedir" class="section">
+                <h2>1. Prompt Nedir?</h2>
+                
+                <p>Prompt, yapay zeka araçlarına verdiğiniz yazılı talimattır. Düşünün ki bir asistanla çalışıyorsunuz; ona ne istediğinizi ne kadar net anlatırsanız, size o kadar iyi yardımcı olur. İşte prompt da tam olarak budur: yapay zekaya ne istediğinizi anlatan mesajınız.</p>
+                
+                <div class="comparison-box">
+                    <div class="comparison-item weak">
+                        <h4>❌ Zayıf Prompt</h4>
+                        <div class="example-text">"Sunum hazırla."</div>
+                        <p class="explanation">Bu prompt çok belirsiz. Hangi konu? Kaç slayt? Kime sunulacak? Yapay zeka bunları bilemez.</p>
+                    </div>
+                    <div class="comparison-item strong">
+                        <h4>✓ İyi Prompt</h4>
+                        <div class="example-text">"Lise öğrencilerine yönelik 10 slaytlık bir 'İklim Değişikliği' sunumu hazırla. Her slaytın başlığını ve 3 maddelik içeriğini yaz. Dil sade ve anlaşılır olsun."</div>
+                        <p class="explanation">Konu, hedef kitle, format ve ton açıkça belirtilmiş. Yapay zeka ne yapması gerektiğini biliyor.</p>
+                    </div>
+                </div>
+                
+                <p>Kısacası: <strong>Ne kadar net sorarsanız, o kadar işe yarar cevap alırsınız.</strong></p>
+            </section>
+
+            <!-- BÖLÜM 2: TEMEL İLKELER -->
+            <section id="temel-ilkeler" class="section">
+                <h2>2. İyi Prompt Yazmanın Temel İlkeleri</h2>
+                
+                <div class="principle-grid">
+                    <div class="principle-card">
+                        <div class="principle-header">
+                            <span class="principle-icon">🎯</span>
+                            <h3>Context (Bağlam)</h3>
+                        </div>
+                        <p>Yapay zekaya durumu anlatın. Kim için yapıyorsunuz? Nerede kullanılacak? Arka plan nedir?</p>
+                        <div class="principle-example">
+                            <strong>Örnek:</strong> "Bir ilkokul öğretmeniyim ve 3. sınıf öğrencilerime kesirler konusunu anlatacağım..."
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-header">
+                            <span class="principle-icon">🎭</span>
+                            <h3>Role (Rol)</h3>
+                        </div>
+                        <p>Yapay zekaya bir rol verin. Bu, cevabın tonunu ve içeriğini şekillendirir.</p>
+                        <div class="principle-example">
+                            <strong>Örnek:</strong> "Sen deneyimli bir eğitim danışmanısın..." veya "Bir çocuk psikoloğu olarak yanıtla..."
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-header">
+                            <span class="principle-icon">📋</span>
+                            <h3>Expectation (Beklenti)</h3>
+                        </div>
+                        <p>Ne istediğinizi açıkça söyleyin. Liste mi? Paragraf mı? Kaç madde? Hangi formatta?</p>
+                        <div class="principle-example">
+                            <strong>Örnek:</strong> "Cevabını 5 maddelik bir liste halinde ver. Her madde en fazla 2 cümle olsun."
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-header">
+                            <span class="principle-icon">🚫</span>
+                            <h3>Negatif Promptlama</h3>
+                        </div>
+                        <p>İstemediklerinizi de belirtin. Bu, gereksiz içerikleri önler.</p>
+                        <div class="principle-example">
+                            <strong>Örnek:</strong> "Teknik terimler kullanma. Jargon içermesin. Uzun açıklamalardan kaçın."
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-header">
+                            <span class="principle-icon">📝</span>
+                            <h3>Adım Adım Talimat</h3>
+                        </div>
+                        <p>Karmaşık görevleri aşamalara bölün. Bu, daha tutarlı sonuçlar verir.</p>
+                        <div class="principle-example">
+                            <strong>Örnek:</strong> "Önce konuyu özetle, sonra 3 ana başlık belirle, en son her başlık için 2 paragraf yaz."
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 3: ARAÇLARA GÖRE PROMPT KULLANIMI -->
+            <section id="araclar" class="section">
+                <h2>3. Araçlara Göre Prompt Kullanımı</h2>
+                
+                <div class="tool-card">
+                    <div class="tool-header chatgpt">
+                        <h3>ChatGPT</h3>
+                    </div>
+                    <div class="tool-content">
+                        <div class="tool-info">
+                            <h4>Ne İçin Güçlü?</h4>
+                            <p>Yaratıcı yazım, genel sohbet, fikir üretme, metin düzenleme ve çok yönlü görevler.</p>
+                        </div>
+                        <div class="tool-info">
+                            <h4>Ne Zaman Tercih Edilmeli?</h4>
+                            <p>Yaratıcı içerik üretmek, beyin fırtınası yapmak, metinleri farklı tonlarda yeniden yazmak istediğinizde.</p>
+                        </div>
+                        <div class="tool-example">
+                            <h4>Örnek Prompt:</h4>
+                            <div class="prompt-box">"Sen yaratıcı bir yazar gibi düşün. 'Gelecekte eğitim' konusunda kısa bir blog yazısı yaz. Samimi ve merak uyandırıcı bir dil kullan. 300 kelimeyi geçme. Başlık önerisi de ekle."</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header claude">
+                        <h3>Claude</h3>
+                    </div>
+                    <div class="tool-content">
+                        <div class="tool-info">
+                            <h4>Ne İçin Güçlü?</h4>
+                            <p>Uzun metinleri analiz etme, detaylı ve yapılandırılmış yanıtlar, dikkatli ve tutarlı çıktılar.</p>
+                        </div>
+                        <div class="tool-info">
+                            <h4>Ne Zaman Tercih Edilmeli?</h4>
+                            <p>Kapsamlı doküman incelemesi, uzun içerik üretimi veya hassas bir dil gerektiren görevlerde.</p>
+                        </div>
+                        <div class="tool-example">
+                            <h4>Örnek Prompt:</h4>
+                            <div class="prompt-box">"Aşağıdaki eğitim planını incele ve şu kriterlere göre değerlendir: 1) Hedeflerle uyum 2) Süre planlaması 3) Ölçme yöntemleri. Her kriter için ayrı başlık altında geri bildirim ver. Yapıcı ve geliştirici bir dil kullan."</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header gemini">
+                        <h3>Gemini</h3>
+                    </div>
+                    <div class="tool-content">
+                        <div class="tool-info">
+                            <h4>Ne İçin Güçlü?</h4>
+                            <p>Çoklu format işleme (metin, görsel), Google ekosistemine entegrasyon, güncel bilgi erişimi.</p>
+                        </div>
+                        <div class="tool-info">
+                            <h4>Ne Zaman Tercih Edilmeli?</h4>
+                            <p>Görsel içerikle çalışırken, Google araçlarıyla entegre işlerde veya güncel konularda araştırma yaparken.</p>
+                        </div>
+                        <div class="tool-example">
+                            <h4>Örnek Prompt:</h4>
+                            <div class="prompt-box">"Bu görseldeki infografiği analiz et. İçerdiği ana mesajları 5 madde halinde özetle. Görselin eğitim amaçlı kullanımı için 2 öneri sun."</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header perplexity">
+                        <h3>Perplexity</h3>
+                    </div>
+                    <div class="tool-content">
+                        <div class="tool-info">
+                            <h4>Ne İçin Güçlü?</h4>
+                            <p>Kaynak gösterilen araştırma, güncel bilgi arama, doğrulanabilir veriye ulaşma.</p>
+                        </div>
+                        <div class="tool-info">
+                            <h4>Ne Zaman Tercih Edilmeli?</h4>
+                            <p>Güvenilir kaynaklara ihtiyaç duyduğunuzda, akademik araştırma yaparken veya güncel istatistik ararken.</p>
+                        </div>
+                        <div class="tool-example">
+                            <h4>Örnek Prompt:</h4>
+                            <div class="prompt-box">"Türkiye'de 2023-2024 yılları arasında eğitimde dijital dönüşüm hakkında güncel istatistikleri bul. Kaynaklarını belirt. Bulguları maddeler halinde özetle."</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header notebooklm">
+                        <h3>NotebookLM</h3>
+                    </div>
+                    <div class="tool-content">
+                        <div class="tool-info">
+                            <h4>Ne İçin Güçlü?</h4>
+                            <p>Yüklenen dokümanları analiz etme, belgeler arası bağlantı kurma, kişisel bilgi tabanı oluşturma.</p>
+                        </div>
+                        <div class="tool-info">
+                            <h4>Ne Zaman Tercih Edilmeli?</h4>
+                            <p>Kendi dokümanlarınız üzerinde çalışırken, ders notlarını özetlerken veya araştırma materyallerini organize ederken.</p>
+                        </div>
+                        <div class="tool-example">
+                            <h4>Örnek Prompt:</h4>
+                            <div class="prompt-box">"Yüklediğim 3 makaleyi karşılaştır. Ortak temaları belirle. Her makalenin özgün katkısını 2 cümleyle açıkla. En sonda genel bir sentez yap."</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 4: AYNI GÖREV – 5 ARAÇ YAKLAŞIMI -->
+            <section id="karsilastirma" class="section">
+                <h2>4. Aynı Görev – 5 Araç Yaklaşımı</h2>
+                
+                <div class="task-box">
+                    <h3>📌 Görev</h3>
+                    <p>"Uzaktan eğitimin avantajları ve dezavantajları hakkında öğretmenler için bir özet hazırla."</p>
+                </div>
+                
+                <div class="approach-grid">
+                    <div class="approach-card">
+                        <h4>ChatGPT</h4>
+                        <div class="prompt-box">"Bir eğitim blogcusu gibi yaz. Uzaktan eğitimin avantaj ve dezavantajlarını öğretmenlere hitap eden, samimi bir dille anlat. Avantaj ve dezavantajları ayrı başlıklar altında listele. Sonunda pratik bir tavsiye ekle."</div>
+                    </div>
+                    
+                    <div class="approach-card">
+                        <h4>Claude</h4>
+                        <div class="prompt-box">"Uzaktan eğitimin güçlü ve zayıf yönlerini öğretmenler için yapılandırılmış bir rapor olarak hazırla. Her bölümde en az 4 madde olsun. Maddeleri kısa açıklamalarla destekle. Akademik değil, uygulamaya dönük bir dil kullan."</div>
+                    </div>
+                    
+                    <div class="approach-card">
+                        <h4>Gemini</h4>
+                        <div class="prompt-box">"Uzaktan eğitim konusunda öğretmenlere yönelik bir özet oluştur. Avantaj ve dezavantajları tablo formatında göster. Güncel örnekler ekle. Özet 1 sayfa ile sınırlı olsun."</div>
+                    </div>
+                    
+                    <div class="approach-card">
+                        <h4>Perplexity</h4>
+                        <div class="prompt-box">"Uzaktan eğitimin avantaj ve dezavantajları nelerdir? Araştırmalara dayalı güncel bilgiler sun. Kaynak belirt. Öğretmenlerin sıkça karşılaştığı zorlukları özellikle vurgula."</div>
+                    </div>
+                    
+                    <div class="approach-card">
+                        <h4>NotebookLM</h4>
+                        <div class="prompt-box">"Yüklediğim kaynaklara göre uzaktan eğitimin artılarını ve eksilerini çıkar. Hangi kaynak hangi noktayı vurgulamış belirt. Kaynaklar arasındaki ortak görüşleri özetle."</div>
+                    </div>
+                </div>
+                
+                <p class="note"><strong>Dikkat:</strong> Her araç aynı konuya farklı açıdan yaklaşır. Önemli olan doğru aracı doğru iş için seçmektir.</p>
+            </section>
+
+            <!-- BÖLÜM 5: YAYGIN PROMPT HATALARI -->
+            <section id="hatalar" class="section">
+                <h2>5. Yaygın Prompt Hataları</h2>
+                
+                <div class="error-list">
+                    <div class="error-item">
+                        <div class="error-header">
+                            <span class="error-icon">⚠️</span>
+                            <h4>Çok Genel Yazmak</h4>
+                        </div>
+                        <div class="error-content">
+                            <p>Belirsiz promptlar belirsiz sonuçlar verir.</p>
+                            <div class="error-comparison">
+                                <div class="wrong">
+                                    <span class="label">❌ Yanlış:</span> "Eğitim hakkında yaz."
+                                </div>
+                                <div class="correct">
+                                    <span class="label">✓ Doğru:</span> "İlkokul öğrencilerinde okuma alışkanlığı kazandırma yöntemlerini 5 maddede açıkla."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="error-item">
+                        <div class="error-header">
+                            <span class="error-icon">⚠️</span>
+                            <h4>Rol Belirtmemek</h4>
+                        </div>
+                        <div class="error-content">
+                            <p>Rol vermezseniz, yapay zeka genel bir ton seçer ve bu her zaman işinize yaramayabilir.</p>
+                            <div class="error-comparison">
+                                <div class="wrong">
+                                    <span class="label">❌ Yanlış:</span> "Motivasyon mektubu yaz."
+                                </div>
+                                <div class="correct">
+                                    <span class="label">✓ Doğru:</span> "Bir kariyer danışmanı olarak, üniversite başvurusu için samimi ve ikna edici bir motivasyon mektubu yaz."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="error-item">
+                        <div class="error-header">
+                            <span class="error-icon">⚠️</span>
+                            <h4>Format Söylememek</h4>
+                        </div>
+                        <div class="error-content">
+                            <p>Format belirtmezseniz, çıktı ihtiyacınıza uymayabilir.</p>
+                            <div class="error-comparison">
+                                <div class="wrong">
+                                    <span class="label">❌ Yanlış:</span> "Toplantı notlarını düzenle."
+                                </div>
+                                <div class="correct">
+                                    <span class="label">✓ Doğru:</span> "Toplantı notlarını şu başlıklar altında düzenle: Katılımcılar, Gündem Maddeleri, Alınan Kararlar, Yapılacaklar."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="error-item">
+                        <div class="error-header">
+                            <span class="error-icon">⚠️</span>
+                            <h4>Çelişkili Talimat Vermek</h4>
+                        </div>
+                        <div class="error-content">
+                            <p>Birbiriyle çelişen istekler kafa karışıklığı yaratır.</p>
+                            <div class="error-comparison">
+                                <div class="wrong">
+                                    <span class="label">❌ Yanlış:</span> "Çok detaylı yaz ama kısa tut."
+                                </div>
+                                <div class="correct">
+                                    <span class="label">✓ Doğru:</span> "Ana noktaları kısaca açıkla. Her madde en fazla 3 cümle olsun."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="error-item">
+                        <div class="error-header">
+                            <span class="error-icon">⚠️</span>
+                            <h4>Yapılmaması Gerekenleri Belirtmemek</h4>
+                        </div>
+                        <div class="error-content">
+                            <p>İstemediğiniz şeyleri söylemezseniz, çıktıda karşınıza çıkabilir.</p>
+                            <div class="error-comparison">
+                                <div class="wrong">
+                                    <span class="label">❌ Yanlış:</span> "Bir ürün açıklaması yaz."
+                                </div>
+                                <div class="correct">
+                                    <span class="label">✓ Doğru:</span> "Bir ürün açıklaması yaz. Abartılı ifadeler, ünlem işaretleri ve 'en iyi' gibi sübjektif kelimeler kullanma."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 6: PROMPT NOTEBOOK -->
+            <section id="notebook" class="section">
+                <h2>6. Prompt Notebook – Hazır Kullanım Alanları</h2>
+                <p class="section-intro">Aşağıdaki promptları kendi ihtiyaçlarınıza göre düzenleyerek kullanabilirsiniz.</p>
+                
+                <div class="notebook-category">
+                    <h3>📚 Eğitim</h3>
+                    <div class="notebook-grid">
+                        <div class="notebook-item">
+                            <h5>Ders Planı Oluşturma</h5>
+                            <div class="prompt-box">"5. sınıf Fen Bilimleri dersi için 'Besinler ve Dengeli Beslenme' konusunda 40 dakikalık bir ders planı hazırla. Giriş, geliştirme ve sonuç bölümlerini ayrı yaz. En az 2 etkinlik öner."</div>
+                        </div>
+                        <div class="notebook-item">
+                            <h5>Rubrik Hazırlama</h5>
+                            <div class="prompt-box">"Ortaokul düzeyinde bir sunum ödevi için 4 seviyeli değerlendirme rubriği oluştur. Şu kriterleri değerlendir: İçerik, Sunum Becerisi, Görsel Tasarım, Zaman Yönetimi."</div>
+                        </div>
+                        <div class="notebook-item">
+                            <h5>Öğrenci Geri Bildirimi</h5>
+                            <div class="prompt-box">"Bir öğrencinin yazılı ödevine yapıcı geri bildirim yaz. Güçlü yönlerini vurgula, gelişim alanlarını nazikçe belirt. Somut öneriler sun."</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="notebook-category">
+                    <h3>💼 İş / Kurumsal</h3>
+                    <div class="notebook-grid">
+                        <div class="notebook-item">
+                            <h5>Toplantı Özeti</h5>
+                            <div class="prompt-box">"Aşağıdaki toplantı notlarından profesyonel bir özet oluştur. Şu başlıkları kullan: Toplantı Amacı, Tartışılan Konular, Alınan Kararlar, Görev Atamaları, Bir Sonraki Adımlar."</div>
+                        </div>
+                        <div class="notebook-item">
+                            <h5>E-posta Taslağı</h5>
+                            <div class="prompt-box">"Bir iş ortağına proje gecikmesini bildiren profesyonel ama samimi bir e-posta yaz. Gecikmenin nedenini kısaca açıkla. Yeni tahmini süreyi belirt. Özür dile ama aşırıya kaçma."</div>
+                        </div>
+                        <div class="notebook-item">
+                            <h5>Rapor Özeti</h5>
+                            <div class="prompt-box">"Aşağıdaki uzun raporu yönetici özeti formatında kısalt. Maksimum 200 kelime. Ana bulguları, sonuçları ve önerileri vurgula."</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="notebook-category">
+                    <h3>📢 Pazarlama</h3>
+                    <div class="notebook-grid">
+                        <div class="notebook-item">
+                            <h5>Sosyal Medya Paylaşımı</h5>
+                            <div class="prompt-box">"Yeni bir online eğitim programını tanıtan Instagram paylaşımı metni yaz. Hedef kitle: 25-40 yaş profesyoneller. Harekete geçirici bir call-to-action ekle. 150 karakteri geçme."</div>
+                        </div>
+                        <div class="notebook-item">
+                            <h5>Ürün Açıklaması</h5>
+                            <div class="prompt-box">"Çevre dostu bir matarı tanıtan e-ticaret ürün açıklaması yaz. 3 ana özelliğini vurgula. Sade ve ikna edici ol. İddialı ifadeler kullanma."</div>
+                        </div>
+                        <div class="notebook-item">
+                            <h5>Bülten İçeriği</h5>
+                            <div class="prompt-box">"Aylık şirket bülteni için çalışanlara yönelik bir açılış mesajı yaz. Kışın motivasyonu yüksek tutmayı konu al. Samimi ama profesyonel bir ton kullan. 100 kelime."</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="notebook-category">
+                    <h3>🔧 Teknik</h3>
+                    <div class="notebook-grid">
+                        <div class="notebook-item">
+                            <h5>Kullanıcı Kılavuzu</h5>
+                            <div class="prompt-box">"Bir mobil uygulamaya yeni başlayan kullanıcılar için adım adım başlangıç rehberi yaz. Teknik terim kullanma. Her adımı numaralandır. 10 adımı geçme."</div>
+                        </div>
+                        <div class="notebook-item">
+                            <h5>Sorun Giderme Rehberi</h5>
+                            <div class="prompt-box">"E-posta giriş sorunları için bir SSS bölümü hazırla. En sık karşılaşılan 5 sorunu ve çözümlerini listele. Her çözüm en fazla 3 adım olsun."</div>
+                        </div>
+                        <div class="notebook-item">
+                            <h5>Özellik Açıklaması</h5>
+                            <div class="prompt-box">"Yeni eklenen 'karanlık mod' özelliğini kullanıcılara tanıtan kısa bir duyuru metni yaz. Faydalarını vurgula. Nasıl aktifleştirileceğini tek cümleyle açıkla."</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Hazırlayan: Şermin Sevil</p>
+        </div>
+    </footer>
+
+</body>
+</html>
